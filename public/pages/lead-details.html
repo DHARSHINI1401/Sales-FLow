@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Details — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <div style="margin-bottom:6px;"><a href="/leads">&larr; Back to Leads</a></div>
+            <h1 id="detail-title">Lead Details</h1>
+            <p id="detail-subtitle">Loading...</p>
+          </div>
+          <div id="detail-actions" class="header-actions"></div>
+        </div>
+
+        <div id="detail-error" class="alert alert-error hidden"></div>
+
+        <section class="grid-2">
+          <div class="card" id="lead-summary-card">
+            <div class="loading-state">Loading lead summary...</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Follow-up Activities</h2>
+              <button id="add-activity-btn" class="btn btn-primary btn-sm" type="button">+ Add Activity</button>
+            </div>
+            <div id="lead-activities-list" class="loading-state">Loading activities...</div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Tasks</h2>
+              <button id="add-task-btn" class="btn btn-secondary btn-sm" type="button">+ Add Task</button>
+            </div>
+            <div id="lead-tasks-list" class="loading-state">Loading tasks...</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Pipeline Stage History</h2>
+            </div>
+            <div id="lead-history-list" class="loading-state">Loading history...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Stage Change Modal -->
+  <div id="stage-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Change Pipeline Stage</h3>
+        <button class="btn-icon" type="button" id="stage-modal-close">&times;</button>
+      </div>
+      <form id="stage-form" class="modal-body">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="stage-select">Stage</label>
+          <select id="stage-select" name="stage"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="stage-prob">Probability (%)</label>
+          <input id="stage-prob" name="probability" type="number" min="0" max="100" />
+        </div>
+        <div id="loss-reason-group" class="form-group hidden" style="margin-bottom:12px;">
+          <label for="stage-loss-reason">Loss Reason</label>
+          <input id="stage-loss-reason" name="loss_reason" type="text" placeholder="e.g. Budget constraints, chose competitor" />
+        </div>
+        <div class="form-group">
+          <label for="stage-notes">Transition Notes</label>
+          <textarea id="stage-notes" name="notes" rows="2"></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="stage-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="stage-form">Update Stage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Activity Modal -->
+  <div id="quick-activity-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Add Follow-up Activity</h3>
+        <button class="btn-icon" type="button" id="qa-close">&times;</button>
+      </div>
+      <form id="qa-form" class="modal-body">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="qa-type">Activity Type</label>
+          <select id="qa-type" name="type">
+            <option value="Call">Call</option>
+            <option value="Email">Email</option>
+            <option value="Meeting">Meeting</option>
+            <option value="Note">Note</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="qa-subject">Subject *</label>
+          <input id="qa-subject" name="subject" type="text" required />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="qa-due">Due Date / Time</label>
+          <input id="qa-due" name="due_at" type="datetime-local" />
+        </div>
+        <div class="form-group">
+          <label for="qa-desc">Description</label>
+          <textarea id="qa-desc" name="description" rows="2"></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="qa-cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="qa-form">Save Activity</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Task Modal -->
+  <div id="quick-task-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Add Task</h3>
+        <button class="btn-icon" type="button" id="qt-close">&times;</button>
+      </div>
+      <form id="qt-form" class="modal-body">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="qt-title">Title *</label>
+          <input id="qt-title" name="title" type="text" required />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="qt-due">Due Date / Time</label>
+          <input id="qt-due" name="due_at" type="datetime-local" />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="qt-priority">Priority</label>
+          <select id="qt-priority" name="priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+        <div id="qt-assignee-group" class="form-group hidden">
+          <label for="qt-assignee">Assign To</label>
+          <select id="qt-assignee" name="assigned_to"></select>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="qt-cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="qt-form">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Activity Modal -->
+  <div id="ld-complete-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Complete Activity</h3>
+        <button class="btn-icon" type="button" id="ld-comp-close">&times;</button>
+      </div>
+      <form id="ld-complete-form" class="modal-body">
+        <div class="form-group">
+          <label for="ld-complete-outcome">Outcome / Summary</label>
+          <textarea id="ld-complete-outcome" rows="3" placeholder="What happened and what is next?"></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" id="ld-comp-cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="ld-complete-form">Mark Completed</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/lead-details.js"></script>
+</body>
+</html>

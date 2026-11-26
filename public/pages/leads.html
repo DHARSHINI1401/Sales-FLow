@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leads — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Leads</h1>
+            <p>Manage your leads, qualifications, and customer opportunities</p>
+          </div>
+          <div class="header-actions">
+            <button id="add-lead-btn" class="btn btn-primary" type="button">+ Add Lead</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filters-bar">
+            <input id="filter-search" class="search-input" type="search" placeholder="Search by lead name, company, contact, email, or phone..." />
+            <select id="filter-stage"><option value="">All Stages</option></select>
+            <select id="filter-status"><option value="">All Statuses</option></select>
+            <select id="filter-source"><option value="">All Sources</option></select>
+            <select id="filter-priority"><option value="">All Priorities</option></select>
+            <select id="filter-owner" class="hidden"><option value="">All Owners</option></select>
+            <input id="filter-from" type="date" title="Created from" />
+            <input id="filter-to" type="date" title="Created to" />
+            <button id="reset-filters-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+
+          <div id="leads-kpi-banner" class="kpi-filter-banner hidden"></div>
+          <div id="leads-error" class="alert alert-error hidden"></div>
+          <div id="leads-table-wrap" class="table-wrap">
+            <div class="loading-state">Loading leads...</div>
+          </div>
+          <div id="leads-pagination" class="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Lead Modal -->
+  <div id="lead-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="lead-modal-title">Add New Lead</h3>
+        <button class="btn-icon" type="button" id="lead-modal-close">&times;</button>
+      </div>
+      <form id="lead-form" class="modal-body" novalidate>
+        <div id="lead-form-error" class="alert alert-error hidden"></div>
+        <div id="lead-dup-warning" class="alert alert-warning hidden"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="lead-title">Lead Title / Name *</label>
+            <input id="lead-title" name="title" type="text" placeholder="e.g. Acme Enterprise CRM Rollout" required />
+            <span class="field-error" data-err="title"></span>
+          </div>
+          <div class="form-group">
+            <label for="lead-company">Company</label>
+            <select id="lead-company" name="company_id"><option value="">Select company...</option></select>
+            <span class="field-error" data-err="company_id"></span>
+          </div>
+          <div class="form-group">
+            <label for="lead-contact">Primary Contact</label>
+            <select id="lead-contact" name="contact_id"><option value="">Select contact...</option></select>
+            <span class="field-error" data-err="contact_id"></span>
+          </div>
+          <div class="form-group">
+            <label for="lead-source">Source</label>
+            <select id="lead-source" name="source"></select>
+          </div>
+          <div class="form-group">
+            <label for="lead-stage">Pipeline Stage</label>
+            <select id="lead-stage" name="stage"></select>
+          </div>
+          <div class="form-group">
+            <label for="lead-status">Lead Status</label>
+            <select id="lead-status" name="status"></select>
+          </div>
+          <div class="form-group">
+            <label for="lead-priority">Priority</label>
+            <select id="lead-priority" name="priority"></select>
+          </div>
+          <div class="form-group">
+            <label for="lead-value">Estimated Value</label>
+            <input id="lead-value" name="estimated_value" type="number" min="0" step="0.01" value="0" />
+            <span class="field-error" data-err="estimated_value"></span>
+          </div>
+          <div class="form-group">
+            <label for="lead-close-date">Expected Close Date</label>
+            <input id="lead-close-date" name="expected_close_date" type="date" />
+            <span class="field-error" data-err="expected_close_date"></span>
+          </div>
+          <div id="lead-owner-group" class="form-group full hidden">
+            <label for="lead-owner">Assigned Owner</label>
+            <select id="lead-owner" name="owner_id"></select>
+          </div>
+          <div class="form-group full">
+            <label for="lead-notes">Notes</label>
+            <textarea id="lead-notes" name="notes" rows="3" placeholder="Deal context, requirements, or next steps..."></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="lead-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="lead-save-btn" class="btn btn-primary" type="submit" form="lead-form">Save Lead</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/leads.js"></script>
+</body>
+</html>

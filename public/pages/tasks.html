@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Tasks &amp; Reminders</h1>
+            <p>Manage action items and due dates across your sales team</p>
+          </div>
+          <div class="header-actions">
+            <button id="add-task-btn" class="btn btn-primary" type="button">+ New Task</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" id="task-tabs">
+            <button class="tab-btn active" data-bucket="">All Tasks</button>
+            <button class="tab-btn" data-bucket="upcoming">Upcoming</button>
+            <button class="tab-btn" data-bucket="overdue">Overdue</button>
+            <button class="tab-btn" data-bucket="completed">Completed</button>
+          </div>
+
+          <div class="filters-bar">
+            <input id="task-search" class="search-input" type="search" placeholder="Search task title, description, or lead..." />
+            <select id="task-priority-filter"><option value="">All Priorities</option></select>
+            <select id="task-status-filter"><option value="">All Statuses</option></select>
+            <select id="task-owner-filter" class="hidden"><option value="">All Assignees</option></select>
+            <button id="task-reset-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+
+          <div id="task-error" class="alert alert-error hidden"></div>
+          <div id="task-table-wrap" class="table-wrap"><div class="loading-state">Loading tasks...</div></div>
+          <div id="task-pagination" class="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="task-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="task-modal-title">New Task</h3>
+        <button class="btn-icon" type="button" id="task-modal-close">&times;</button>
+      </div>
+      <form id="task-form" class="modal-body" novalidate>
+        <div id="task-form-error" class="alert alert-error hidden"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="task-title">Title *</label>
+            <input id="task-title" name="title" type="text" required />
+            <span class="field-error" data-err="title"></span>
+          </div>
+          <div class="form-group">
+            <label for="task-lead">Linked Lead</label>
+            <select id="task-lead" name="lead_id"><option value="">None</option></select>
+          </div>
+          <div class="form-group">
+            <label for="task-due">Due Date &amp; Time</label>
+            <input id="task-due" name="due_at" type="datetime-local" />
+          </div>
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" name="priority"></select>
+          </div>
+          <div class="form-group">
+            <label for="task-status">Status</label>
+            <select id="task-status" name="status"></select>
+          </div>
+          <div id="task-assignee-group" class="form-group full hidden">
+            <label for="task-assignee">Assigned To</label>
+            <select id="task-assignee" name="assigned_to"></select>
+          </div>
+          <div class="form-group full">
+            <label for="task-desc">Description</label>
+            <textarea id="task-desc" name="description" rows="3"></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="task-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="task-form">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/tasks.js"></script>
+</body>
+</html>

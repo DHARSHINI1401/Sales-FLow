@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Reports &amp; Analytics</h1>
+            <p>Live sales metrics, conversion rates, pipeline value, and CSV exports</p>
+          </div>
+          <div class="header-actions">
+            <button id="rep-export-btn" class="btn btn-primary" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="filters-bar" style="margin-bottom:0;">
+            <input id="rep-from" type="date" title="From date" />
+            <input id="rep-to" type="date" title="To date" />
+            <select id="rep-source"><option value="">All Sources</option></select>
+            <select id="rep-status"><option value="">All Statuses</option></select>
+            <select id="rep-owner" class="hidden"><option value="">All Owners</option></select>
+            <button id="rep-apply-btn" class="btn btn-primary btn-sm" type="button">Apply Filters</button>
+            <button id="rep-reset-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div id="rep-error" class="alert alert-error hidden"></div>
+        <section id="rep-kpis" class="kpi-grid"></section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2>Leads by Source</h2></div>
+            <div id="rep-chart-source" class="loading-state">Loading...</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Leads by Status</h2></div>
+            <div id="rep-chart-status" class="loading-state">Loading...</div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2>Pipeline Value by Stage</h2></div>
+            <div id="rep-stage-table" class="table-wrap"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Performance by Owner</h2></div>
+            <div id="rep-owner-table" class="table-wrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

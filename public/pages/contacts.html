@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacts — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Contacts</h1>
+            <p>Manage customer contacts linked to your companies and deals</p>
+          </div>
+          <div class="header-actions">
+            <button id="add-contact-btn" class="btn btn-primary" type="button">+ Add Contact</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filters-bar">
+            <input id="ct-search" class="search-input" type="search" placeholder="Search contact name, email, phone, or job title..." />
+            <select id="ct-company-filter"><option value="">All Companies</option></select>
+            <button id="ct-reset-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+          <div id="ct-error" class="alert alert-error hidden"></div>
+          <div id="ct-table-wrap" class="table-wrap"><div class="loading-state">Loading contacts...</div></div>
+          <div id="ct-pagination" class="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="ct-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="ct-modal-title">Add Contact</h3>
+        <button class="btn-icon" type="button" id="ct-modal-close">&times;</button>
+      </div>
+      <form id="ct-form" class="modal-body" novalidate>
+        <div id="ct-form-error" class="alert alert-error hidden"></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ct-name">Full Name *</label>
+            <input id="ct-name" name="name" type="text" required />
+            <span class="field-error" data-err="name"></span>
+          </div>
+          <div class="form-group">
+            <label for="ct-company">Company</label>
+            <select id="ct-company" name="company_id"><option value="">None</option></select>
+          </div>
+          <div class="form-group">
+            <label for="ct-job">Job Title</label>
+            <input id="ct-job" name="job_title" type="text" placeholder="e.g. VP of Operations" />
+          </div>
+          <div class="form-group">
+            <label for="ct-email">Email</label>
+            <input id="ct-email" name="email" type="email" />
+            <span class="field-error" data-err="email"></span>
+          </div>
+          <div class="form-group full">
+            <label for="ct-phone">Phone</label>
+            <input id="ct-phone" name="phone" type="text" />
+          </div>
+          <div class="form-group full">
+            <label for="ct-notes">Notes</label>
+            <textarea id="ct-notes" name="notes" rows="3"></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="ct-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="ct-form">Save Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ct-view-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="ct-view-title">Contact History</h3>
+        <button class="btn-icon" type="button" id="ct-view-close">&times;</button>
+      </div>
+      <div id="ct-view-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="ct-view-ok" class="btn btn-secondary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/contacts.js"></script>
+</body>
+</html>

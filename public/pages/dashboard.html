@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Dashboard</h1>
+            <p id="welcome-subtitle">Loading your sales overview...</p>
+          </div>
+          <div class="header-actions">
+            <input id="dash-from" type="date" title="From date" />
+            <input id="dash-to" type="date" title="To date" />
+            <select id="dash-source" title="Filter by source">
+              <option value="">All Sources</option>
+            </select>
+            <select id="dash-owner" class="hidden" title="Filter by owner">
+              <option value="">All Owners</option>
+            </select>
+            <select id="dash-granularity" title="Trend grouping">
+              <option value="month">By Month</option>
+              <option value="week">By Week</option>
+            </select>
+            <button id="dash-apply" class="btn btn-primary btn-sm" type="button">Apply</button>
+            <button id="dash-reset" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div id="dash-error" class="alert alert-error hidden"></div>
+        <section id="kpi-grid" class="kpi-grid"></section>
+        <div id="dash-active-filter" class="kpi-filter-banner hidden"></div>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Lead Trend</h2>
+            </div>
+            <div id="chart-lead-trend" class="loading-state">Loading chart...</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Lead Sources</h2>
+            </div>
+            <div id="chart-lead-sources" class="loading-state">Loading chart...</div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Pipeline Stage Distribution</h2>
+              <a href="/pipeline" style="font-size:12px;">Open Pipeline &rarr;</a>
+            </div>
+            <div id="chart-pipeline-stages" class="loading-state">Loading chart...</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Upcoming Follow-ups</h2>
+              <a href="/activities" style="font-size:12px;">View All &rarr;</a>
+            </div>
+            <div id="dash-followups" class="loading-state">Loading follow-ups...</div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Upcoming &amp; Overdue Tasks</h2>
+              <a href="/tasks" style="font-size:12px;">View All &rarr;</a>
+            </div>
+            <div id="dash-tasks" class="loading-state">Loading tasks...</div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Recently Updated Leads</h2>
+              <a href="/leads" style="font-size:12px;">View All &rarr;</a>
+            </div>
+            <div id="dash-recent-leads" class="loading-state">Loading leads...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

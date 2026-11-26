@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Companies — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Companies</h1>
+            <p>Maintain company accounts, linked contacts, and opportunities</p>
+          </div>
+          <div class="header-actions">
+            <button id="add-company-btn" class="btn btn-primary" type="button">+ Add Company</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filters-bar">
+            <input id="comp-search" class="search-input" type="search" placeholder="Search company name, industry, location, or website..." />
+            <select id="comp-industry"><option value="">All Industries</option></select>
+            <select id="comp-location"><option value="">All Locations</option></select>
+            <button id="comp-reset-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+          <div id="comp-error" class="alert alert-error hidden"></div>
+          <div id="comp-table-wrap" class="table-wrap"><div class="loading-state">Loading companies...</div></div>
+          <div id="comp-pagination" class="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Company Form Modal -->
+  <div id="comp-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="comp-modal-title">Add Company</h3>
+        <button class="btn-icon" type="button" id="comp-modal-close">&times;</button>
+      </div>
+      <form id="comp-form" class="modal-body" novalidate>
+        <div id="comp-form-error" class="alert alert-error hidden"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="comp-name">Company Name *</label>
+            <input id="comp-name" name="name" type="text" required />
+            <span class="field-error" data-err="name"></span>
+          </div>
+          <div class="form-group">
+            <label for="comp-website">Website</label>
+            <input id="comp-website" name="website" type="url" placeholder="https://example.com" />
+            <span class="field-error" data-err="website"></span>
+          </div>
+          <div class="form-group">
+            <label for="comp-ind-input">Industry</label>
+            <input id="comp-ind-input" name="industry" type="text" placeholder="e.g. SaaS & Cloud" />
+          </div>
+          <div class="form-group full">
+            <label for="comp-loc-input">Location</label>
+            <input id="comp-loc-input" name="location" type="text" placeholder="e.g. San Francisco, CA" />
+          </div>
+          <div class="form-group full">
+            <label for="comp-notes">Notes</label>
+            <textarea id="comp-notes" name="notes" rows="3"></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="comp-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="comp-form">Save Company</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Details Drawer Modal -->
+  <div id="comp-view-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="comp-view-title">Company Overview</h3>
+        <button class="btn-icon" type="button" id="comp-view-close">&times;</button>
+      </div>
+      <div id="comp-view-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="comp-view-ok" class="btn btn-secondary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/companies.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "salesflow-crm",
+  "version": "1.0.0",
+  "description": "SalesFlow CRM & Lead Management System (Intermediate Specification)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node database/migrate.js",
+    "seed": "node database/seed/seed.js",
+    "setup": "node database/migrate.js && node database/seed/seed.js",
+    "backup": "node database/backup.js",
+    "restore": "node database/restore.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.5.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

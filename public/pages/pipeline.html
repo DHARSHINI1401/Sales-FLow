@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Pipeline — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Sales Pipeline</h1>
+            <p>Drag deals between stages or switch to table view</p>
+          </div>
+          <div class="header-actions">
+            <input id="pipe-search" type="search" placeholder="Search deals..." />
+            <select id="pipe-priority-filter"><option value="">All Priorities</option></select>
+            <select id="pipe-owner-filter" class="hidden"><option value="">All Owners</option></select>
+            <button id="view-kanban-btn" class="btn btn-primary btn-sm" type="button">Kanban View</button>
+            <button id="view-table-btn" class="btn btn-secondary btn-sm" type="button">Table View</button>
+          </div>
+        </div>
+
+        <div id="pipe-error" class="alert alert-error hidden"></div>
+        <div id="pipeline-container"><div class="loading-state">Loading pipeline...</div></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Stage transition modal (used for Lost reason or stage move) -->
+  <div id="pipe-stage-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Update Opportunity Stage</h3>
+        <button class="btn-icon" type="button" id="pipe-modal-close">&times;</button>
+      </div>
+      <form id="pipe-stage-form" class="modal-body">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="pipe-stage-select">Stage</label>
+          <select id="pipe-stage-select" name="stage"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="pipe-prob">Probability (%)</label>
+          <input id="pipe-prob" name="probability" type="number" min="0" max="100" />
+        </div>
+        <div id="pipe-loss-group" class="form-group hidden" style="margin-bottom:10px;">
+          <label for="pipe-loss-reason">Loss Reason</label>
+          <input id="pipe-loss-reason" name="loss_reason" type="text" placeholder="Why was this opportunity lost?" />
+        </div>
+        <div class="form-group">
+          <label for="pipe-notes">Notes</label>
+          <textarea id="pipe-notes" name="notes" rows="2"></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="pipe-modal-cancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="pipe-stage-form">Confirm Move</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/pipeline.js"></script>
+</body>
+</html>

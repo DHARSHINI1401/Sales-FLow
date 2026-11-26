@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; Administration — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>User Settings &amp; Administration</h1>
+            <p>Manage user accounts, lead sources, system rules, and audit trail</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="settings-tabs">
+          <button class="tab-btn active" data-tab="users">Users</button>
+          <button class="tab-btn" data-tab="sources">Lead Sources &amp; Rules</button>
+          <button class="tab-btn" data-tab="audit">Audit Trail</button>
+        </div>
+
+        <div id="settings-error" class="alert alert-error hidden"></div>
+
+        <!-- Users Tab -->
+        <section id="tab-users" class="card">
+          <div class="card-header">
+            <h2>Team Users</h2>
+            <button id="add-user-btn" class="btn btn-primary btn-sm" type="button">+ Add User</button>
+          </div>
+          <div id="users-table-wrap" class="table-wrap"><div class="loading-state">Loading users...</div></div>
+        </section>
+
+        <!-- Sources & Config Tab -->
+        <section id="tab-sources" class="grid-2 hidden">
+          <div class="card">
+            <div class="card-header"><h2>Lead Sources</h2></div>
+            <form id="add-source-form" style="display:flex;gap:8px;margin-bottom:14px;">
+              <input id="new-source-name" type="text" placeholder="New source name..." style="flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:8px;" required />
+              <button class="btn btn-primary btn-sm" type="submit">Add</button>
+            </form>
+            <div id="sources-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>CRM Rules &amp; Defaults</h2></div>
+            <form id="config-form">
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>
+                  <input id="cfg-dup-warn" type="checkbox" />
+                  Warn on potential duplicate leads (matching contact email or open company)
+                </label>
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="cfg-currency">Default Currency Code</label>
+                <input id="cfg-currency" type="text" maxlength="5" value="USD" />
+              </div>
+              <button class="btn btn-primary btn-sm" type="submit">Save Configuration</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Audit Trail Tab -->
+        <section id="tab-audit" class="card hidden">
+          <div class="card-header">
+            <h2>Audit Logs</h2>
+            <div class="header-actions">
+              <select id="audit-entity-filter" title="Filter by entity">
+                <option value="">All Entities</option>
+                <option value="lead">Lead</option>
+                <option value="company">Company</option>
+                <option value="contact">Contact</option>
+                <option value="activity">Activity</option>
+                <option value="task">Task</option>
+                <option value="user">User</option>
+                <option value="lead_source">Lead Source</option>
+                <option value="settings">Settings</option>
+              </select>
+            </div>
+          </div>
+          <div id="audit-table-wrap" class="table-wrap"><div class="loading-state">Loading audit logs...</div></div>
+          <div id="audit-pagination" class="pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit User Modal -->
+  <div id="user-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="user-modal-title">Add User</h3>
+        <button class="btn-icon" type="button" id="user-modal-close">&times;</button>
+      </div>
+      <form id="user-form" class="modal-body">
+        <div id="user-form-error" class="alert alert-error hidden"></div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="u-name">Full Name *</label>
+          <input id="u-name" name="name" type="text" required />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="u-email">Email *</label>
+          <input id="u-email" name="email" type="email" required />
+        </div>
+        <div id="u-pass-group" class="form-group" style="margin-bottom:10px;">
+          <label for="u-password">Password *</label>
+          <div class="password-field">
+            <input id="u-password" name="password" type="password" minlength="6" />
+            <button type="button" class="password-toggle" data-password-toggle="u-password" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="u-role">Role</label>
+          <select id="u-role" name="role">
+            <option value="Sales">Sales</option>
+            <option value="Manager">Manager</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><input id="u-active" type="checkbox" checked /> Active account</label>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="user-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="user-form">Save User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div id="pw-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Reset User Password</h3>
+        <button class="btn-icon" type="button" id="pw-close">&times;</button>
+      </div>
+      <form id="pw-form" class="modal-body">
+        <div id="pw-form-error" class="alert alert-error hidden"></div>
+        <div class="form-group">
+          <label for="pw-input">New Password (min 6 chars)</label>
+          <div class="password-field">
+            <input id="pw-input" type="password" minlength="6" required />
+            <button type="button" class="password-toggle" data-password-toggle="pw-input" aria-label="Show password" aria-pressed="false"></button>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="pw-cancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="pw-submit" class="btn btn-primary" type="submit" form="pw-form">Reset Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

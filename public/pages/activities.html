@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow-ups &amp; Activities — SalesFlow CRM</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header id="topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Follow-ups &amp; Activities</h1>
+            <p>Track calls, emails, meetings, and notes across your pipeline</p>
+          </div>
+          <div class="header-actions">
+            <button id="add-act-btn" class="btn btn-primary" type="button">+ Schedule Follow-up</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" id="act-tabs">
+            <button class="tab-btn active" data-bucket="">All</button>
+            <button class="tab-btn" data-bucket="upcoming">Upcoming</button>
+            <button class="tab-btn" data-bucket="overdue">Overdue</button>
+            <button class="tab-btn" data-bucket="completed">Completed</button>
+          </div>
+
+          <div class="filters-bar">
+            <input id="act-search" class="search-input" type="search" placeholder="Search subject, lead, or contact..." />
+            <select id="act-type-filter"><option value="">All Types</option></select>
+            <select id="act-status-filter"><option value="">All Statuses</option></select>
+            <select id="act-owner-filter" class="hidden"><option value="">All Owners</option></select>
+            <input id="act-from" type="date" title="Due from" />
+            <input id="act-to" type="date" title="Due to" />
+            <button id="act-reset-btn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+          </div>
+
+          <div id="act-error" class="alert alert-error hidden"></div>
+          <div id="act-table-wrap" class="table-wrap"><div class="loading-state">Loading activities...</div></div>
+          <div id="act-pagination" class="pagination"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Schedule / Edit Activity Modal -->
+  <div id="act-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="act-modal-title">Schedule Follow-up</h3>
+        <button class="btn-icon" type="button" id="act-modal-close">&times;</button>
+      </div>
+      <form id="act-form" class="modal-body" novalidate>
+        <div id="act-form-error" class="alert alert-error hidden"></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="act-lead">Lead</label>
+            <select id="act-lead" name="lead_id"><option value="">Select lead...</option></select>
+          </div>
+          <div class="form-group">
+            <label for="act-type">Activity Type *</label>
+            <select id="act-type" name="type"></select>
+          </div>
+          <div class="form-group full">
+            <label for="act-subject">Subject *</label>
+            <input id="act-subject" name="subject" type="text" required />
+            <span class="field-error" data-err="subject"></span>
+          </div>
+          <div class="form-group">
+            <label for="act-due">Due Date &amp; Time</label>
+            <input id="act-due" name="due_at" type="datetime-local" />
+          </div>
+          <div class="form-group">
+            <label for="act-status">Status</label>
+            <select id="act-status" name="status"></select>
+          </div>
+          <div id="act-user-group" class="form-group full hidden">
+            <label for="act-user">Owner</label>
+            <select id="act-user" name="user_id"></select>
+          </div>
+          <div class="form-group full">
+            <label for="act-desc">Description</label>
+            <textarea id="act-desc" name="description" rows="2"></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="act-outcome">Outcome / Summary</label>
+            <textarea id="act-outcome" name="outcome" rows="2" placeholder="Record call/meeting result..."></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="act-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="act-form">Save Follow-up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Activity Modal -->
+  <div id="complete-modal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Complete Activity</h3>
+        <button class="btn-icon" type="button" id="comp-act-close">&times;</button>
+      </div>
+      <form id="complete-form" class="modal-body">
+        <div class="form-group">
+          <label for="complete-outcome">Outcome / Summary</label>
+          <textarea id="complete-outcome" rows="3" placeholder="What happened and what is next?"></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button id="comp-act-cancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="complete-form">Mark Completed</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/activities.js"></script>
+</body>
+</html>
